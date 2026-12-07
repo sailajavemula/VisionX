@@ -46,14 +46,12 @@ class ObjectDetector:
             kwargs["half"] = True
         return kwargs
 
+    
     def load_model(self) -> None:
-        """Load the pretrained YOLO26 model into memory and run a warmup pass."""
+        """Load the YOLO model only when required."""
         if self.model is None:
             self.model = YOLO(self.model_source)
-            # Warm up with standard 640x640 shape so the first user request is fast
-            dummy_frame = np.zeros((640, 640, 3), dtype=np.uint8)
-            with torch.inference_mode():
-                self.model.predict(source=dummy_frame, **self._predict_kwargs())
+
 
     @property
     def is_loaded(self) -> bool:
