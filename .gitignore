@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Model weights & local uploads / outputs / history
+*.pt
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/outputs/*
+!backend/outputs/.gitkeep
+backend/history/*
+!backend/history/.gitkeep
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+
+# Additional safety
+.env.*
+!.env.example
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies and build files
+node_modules/
+dist/

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionX – AI Visual Object Detection &amp; Analytics Platform</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1328'/%3E%3Ccircle cx='20' cy='20' r='8' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#overviewView" class="brand" data-view-target="overviewView" aria-label="VisionX Home">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#vxLogoGrad)" fill-opacity="0.18"
+                stroke="url(#vxLogoGrad)" stroke-width="2" />
+              <path d="M11 15V12C11 11.4477 11.4477 11 12 11H15" stroke="#38BDF8" stroke-width="2.2"
+                stroke-linecap="round" />
+              <path d="M25 11H28C28.5523 11 29 11.4477 29 12V15" stroke="#8B5CF6" stroke-width="2.2"
+                stroke-linecap="round" />
+              <path d="M29 25V28C29 28.5523 28.5523 29 28 29H25" stroke="#38BDF8" stroke-width="2.2"
+                stroke-linecap="round" />
+              <path d="M15 29H12C11.4477 29 11 28.5523 11 28V25" stroke="#8B5CF6" stroke-width="2.2"
+                stroke-linecap="round" />
+              <circle cx="20" cy="20" r="4.5" stroke="#60A5FA" stroke-width="2.2" />
+              <circle cx="20" cy="20" r="1.8" fill="#A855F7" />
+              <defs>
+                <linearGradient id="vxLogoGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" />
+                  <stop offset="0.55" stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">VisionX</span>
+            <span class="brand-tagline">Visual AI Platform</span>
+          </div>
+        </a>
+        <button id="sidebarCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Core</span>
+        <a href="#overviewView" class="nav-item active" data-view="overviewView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="#studioView" class="nav-item" data-view="studioView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Detection Studio</span>
+        </a>
+        <a href="#analyticsView" class="nav-item" data-view="analyticsView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="m7 14 4-4 4 3 5-6" />
+          </svg>
+          <span>AI Analytics</span>
+        </a>
+        <span class="nav-section-label">Tools</span>
+        <a href="#historyView" class="nav-item" data-view="historyView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>Detection History</span>
+        </a>
+        <a href="#comparisonView" class="nav-item" data-view="comparisonView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M12 4v16" />
+          </svg>
+          <span>Image Comparison</span>
+        </a>
+        <a href="#reportsView" class="nav-item" data-view="reportsView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+            <path d="M14 2v6h6M8 13h8M8 17h6" />
+          </svg>
+          <span>Reports</span>
+        </a>
+
+        <span class="nav-section-label">System</span>
+        <a href="#settingsView" class="nav-item" data-view="settingsView">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div id="systemStatusCard" class="sidebar-footer">
+        <div class="api-status-card">
+          <div class="api-status-row">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span class="api-status-title" id="apiStatusText">Checking API...</span>
+          </div>
+          <div class="api-meta">
+            <span>Model: <strong id="apiModelName">—</strong></span>
+            <span>Endpoint: <code>127.0.0.1:8001</code></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="topbarTitle" class="page-title">VisionX Overview</h1>
+            <p id="topbarSubtitle" class="page-subtitle">Real-time YOLO26 object detection &amp; computer vision
+              analytics suite</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-accent">YOLO26 + OpenCV</span>
+          <button id="quickStudioBtn" class="btn btn-primary btn-sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>New Detection</span>
+          </button>
+          <button id="refreshHealthBtn" class="btn btn-ghost btn-sm" type="button" title="Check Backend Status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round" />
+              <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Check API</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- Global Error / Notification Banner -->
+        <div id="errorBanner" class="alert alert-error hidden" role="alert">
+          <div class="alert-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" stroke-linecap="round" />
+            </svg>
+            <span id="errorMessage">Something went wrong.</span>
+          </div>
+          <button id="dismissErrorBtn" class="alert-close" type="button" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <!-- ==================== VIEW 1: OVERVIEW PAGE ==================== -->
+        <section id="overviewView" class="dashboard-view active" aria-label="Platform Overview">
+          <!-- Hero Overview Card -->
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-pill-row">
+                <span class="badge badge-accent">Computer Vision SaaS Engine</span>
+                <span id="overviewModelBadge" class="badge badge-purple">Model: Checking...</span>
+              </div>
+              <h2 class="hero-title">Detect, Localize &amp; Analyze Objects with Precision</h2>
+              <p class="hero-description">
+                Upload JPG, JPEG, or PNG images to run real-time Ultralytics YOLO26 object detection,
+                inspect OpenCV-annotated bounding boxes, tune confidence thresholds, and explore live visual analytics.
+              </p>
+              <div class="hero-actions">
+                <button id="heroLaunchStudioBtn" class="btn btn-primary" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                  </svg>
+                  <span>Open Detection Studio</span>
+                </button>
+                <button id="heroOpenAnalyticsBtn" class="btn btn-secondary" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18" stroke-linecap="round" />
+                    <path d="m7 14 4-4 4 3 5-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Explore AI Analytics</span>
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="pipeline-card">
+                <span class="pipeline-label">Active Inference Pipeline</span>
+                <div class="pipeline-steps">
+                  <div class="pipeline-step">
+                    <span class="step-dot step-dot-blue"></span>
+                    <div>
+                      <strong>1. Image Ingestion</strong>
+                      <span>Drag &amp; drop JPG/PNG validation</span>
+                    </div>
+                  </div>
+                  <div class="pipeline-step">
+                    <span class="step-dot step-dot-purple"></span>
+                    <div>
+                      <strong>2. YOLO26 Inference</strong>
+                      <span>4,585+ prompt-free object classes</span>
+                    </div>
+                  </div>
+                  <div class="pipeline-step">
+                    <span class="step-dot step-dot-cyan"></span>
+                    <div>
+                      <strong>3. OpenCV &amp; Analytics</strong>
+                      <span>Bounding boxes &amp; live chart telemetry</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Overview KPI Grid -->
+          <section class="summary-grid" aria-label="Session Telemetry KPIs">
+            <article class="metric-card kpi-blue">
+              <div class="metric-icon metric-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M7 12h10M12 8v8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Session Scans Run</span>
+                <strong id="overviewScansCount" class="metric-value">0</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-purple">
+              <div class="metric-icon metric-icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M9 9h6v6H9z" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Session Objects Found</span>
+                <strong id="overviewTotalObjects" class="metric-value">0</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-cyan">
+              <div class="metric-icon metric-icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h10M4 18h6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Session Unique Classes</span>
+                <strong id="overviewUniqueClasses" class="metric-value">0</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-emerald">
+              <div class="metric-icon metric-icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Last Processing Speed</span>
+                <strong id="overviewLastLatency" class="metric-value">—</strong>
+              </div>
+            </article>
+          </section>
+
+          <!-- Overview Lower Grid: Capabilities + Latest Detection Snapshot -->
+          <section class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Platform Capabilities</h2>
+                  <p class="panel-subtitle">Core computer vision modules powered by your local FastAPI backend</p>
+                </div>
+              </div>
+              <div class="feature-grid">
+                <div class="feature-tile">
+                  <div class="feature-icon metric-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"
+                        stroke-linecap="round" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </div>
+                  <h3>Multi-Object Localization</h3>
+                  <p>Extracts exact pixel bounding boxes, object class names, and confidence percentages using YOLO26.
+                  </p>
+                </div>
+                <div class="feature-tile">
+                  <div class="feature-icon metric-icon-purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 20V10M18 20V4M6 20v-4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <h3>Live AI Analytics</h3>
+                  <p>Generates real-time doughnut distributions, confidence bar visualizations, and top detected
+                    classes.</p>
+                </div>
+                <div class="feature-tile">
+                  <div class="feature-icon metric-icon-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 12h16M12 4v16" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <h3>Confidence Tuning</h3>
+                  <p>Adjust detection sensitivity from 5% to 95% on the fly to filter low-confidence predictions.</p>
+                </div>
+                <div class="feature-tile">
+                  <div class="feature-icon metric-icon-emerald">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3>Annotated Export</h3>
+                  <p>Saves crisp OpenCV-annotated images to <code>backend/outputs/</code> with one-click download.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Latest Detection Snapshot</h2>
+                  <p class="panel-subtitle">Most recent real YOLO detection result in this session</p>
+                </div>
+                <button id="overviewGoStudioBtn" class="btn btn-ghost btn-sm" type="button">Go to Studio</button>
+              </div>
+              <div id="overviewEmptySnapshot" class="empty-state overview-snapshot-empty">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 19" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h3>No scans completed yet</h3>
+                <p>Run your first image in <strong>Detection Studio</strong> to preview live results and analytics here.
+                </p>
+              </div>
+              <div id="overviewSnapshotContent" class="snapshot-content hidden">
+                <img id="overviewSnapshotImage" class="snapshot-img" alt="Latest annotated detection preview" />
+                <div class="snapshot-meta">
+                  <div class="snapshot-meta-row">
+                    <span id="overviewSnapshotFilename" class="snapshot-filename">—</span>
+                    <span id="overviewSnapshotCount" class="badge badge-accent">0 objects</span>
+                  </div>
+                  <div id="overviewSnapshotChips" class="class-chips"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== VIEW 2: DETECTION STUDIO ==================== -->
+        <section id="studioView" class="dashboard-view hidden" aria-label="Detection Studio">
+          <div id="workspace" class="view-stack">
+            <!-- Summary Metric Cards -->
+            <section class="summary-grid" aria-label="Detection Summary Metrics">
+              <article class="metric-card kpi-blue">
+                <div class="metric-icon metric-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M9 9h6v6H9z" />
+                  </svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">Total Objects Detected</span>
+                  <strong id="totalObjectsValue" class="metric-value">0</strong>
+                </div>
+              </article>
+
+              <article class="metric-card kpi-purple">
+                <div class="metric-icon metric-icon-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h10M4 18h6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">Unique Classes</span>
+                  <strong id="uniqueClassesValue" class="metric-value">0</strong>
+                </div>
+              </article>
+
+              <article class="metric-card kpi-emerald">
+                <div class="metric-icon metric-icon-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20V10M18 20V4M6 20v-4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">Avg. Confidence</span>
+                  <strong id="avgConfidenceValue" class="metric-value">—</strong>
+                </div>
+              </article>
+
+              <article class="metric-card kpi-cyan">
+                <div class="metric-icon metric-icon-cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 19" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">Image Resolution</span>
+                  <strong id="resolutionValue" class="metric-value">—</strong>
+                </div>
+              </article>
+            </section>
+
+            <!-- Upload & Image Comparison Grid -->
+            <section id="resultsSection" class="workspace-grid">
+              <!-- Left Panel: Upload & Input Preview -->
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Input Image</h2>
+                    <p class="panel-subtitle">Drag &amp; drop a JPG, JPEG, or PNG image (max 15 MB)</p>
+                  </div>
+                  <span id="fileInfoBadge" class="badge badge-muted hidden">No file</span>
+                </div>
+
+                <!-- Drag and Drop Zone -->
+                <div id="dropZone" class="drop-zone" tabindex="0" role="button"
+                  aria-label="Upload image by clicking or dragging and dropping">
+                  <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+                  <div id="dropZonePrompt" class="drop-zone-prompt">
+                    <div class="upload-icon-ring">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <h3>Drag &amp; drop your image here</h3>
+                    <p>or <span class="browse-link">browse from your computer</span></p>
+                    <span class="supported-formats">Supports JPG, JPEG, PNG &bull; Up to 15 MB</span>
+                  </div>
+
+                  <!-- Preview before detection -->
+                  <div id="previewContainer" class="image-stage hidden">
+                    <img id="previewImage" alt="Selected input preview" />
+                    <div id="previewMeta" class="image-meta-bar"></div>
+                  </div>
+                </div>
+
+                <!-- Confidence Threshold & Action Controls -->
+                <div class="controls-bar">
+                  <div class="threshold-control">
+                    <div class="threshold-label-row">
+                      <label for="confidenceRange">Confidence Threshold</label>
+                      <span id="confidenceValueLabel" class="mono-pill">25%</span>
+                    </div>
+                    <input id="confidenceRange" type="range" min="0.05" max="0.95" step="0.05" value="0.25" />
+                  </div>
+
+                  <div class="action-buttons">
+                    <button id="detectBtn" class="btn btn-primary" type="button" disabled>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                      </svg>
+                      <span id="detectBtnText">Detect Objects</span>
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary" type="button" disabled>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Reset / Clear</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Panel: Annotated Output Image -->
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Detection Output</h2>
+                    <p id="outputSubtitle" class="panel-subtitle">Annotated image with YOLO26 bounding boxes</p>
+                  </div>
+                  <div class="panel-header-actions">
+                    <button id="viewCompareFromResultBtn" class="btn btn-ghost btn-sm hidden" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M12 4v16" />
+                      </svg>
+                      <span>Compare</span>
+                    </button>
+                    <button id="viewAnalyticsFromResultBtn" class="btn btn-ghost btn-sm hidden" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18" stroke-linecap="round" />
+                        <path d="m7 14 4-4 4 3 5-6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Analytics</span>
+                    </button>
+                    <a id="downloadOutputLink" class="btn btn-ghost btn-sm hidden" href="#" target="_blank"
+                      rel="noopener noreferrer" download>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Open / Save</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="output-stage">
+                  <!-- Empty State -->
+                  <div id="outputPlaceholder" class="empty-state">
+                    <div class="empty-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path
+                          d="M4 7V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-2"
+                          stroke-linecap="round" />
+                        <rect x="7.5" y="7.5" width="9" height="9" rx="1.5" stroke-dasharray="2 2" />
+                      </svg>
+                    </div>
+                    <h3>No detection output yet</h3>
+                    <p>Upload an image and click <strong>Detect Objects</strong> to run YOLO26 inference.</p>
+                  </div>
+
+                  <!-- Loading Overlay -->
+                  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+                    <div class="spinner"></div>
+                    <p class="loading-title">Running YOLO26 Object Detection...</p>
+                    <span class="loading-sub">Analyzing image and rendering bounding boxes</span>
+                  </div>
+
+                  <!-- Annotated Output Image -->
+                  <div id="outputImageContainer" class="image-stage hidden">
+                    <img id="outputImage" alt="Annotated object detection result" />
+                    <div id="outputMeta" class="image-meta-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Detected Objects Breakdown Section -->
+            <section id="detectionsTableSection" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Detected Objects &amp; Bounding Boxes</h2>
+                  <p class="panel-subtitle">Class labels, confidence percentages, and pixel coordinates from YOLO26</p>
+                </div>
+                <div id="classSummaryChips" class="class-chips"></div>
+              </div>
+
+              <div id="detectionsEmptyState" class="table-empty-state">
+                Run object detection on an image to inspect individual bounding boxes and confidence scores.
+              </div>
+
+              <div id="detectionsTableWrapper" class="table-wrapper hidden">
+                <table class="detections-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Object Class</th>
+                      <th>Confidence</th>
+                      <th>Bounding Box (x1, y1, x2, y2)</th>
+                      <th>Dimensions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detectionsTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: AI ANALYTICS (PHASE 2) ==================== -->
+        <section id="analyticsView" class="dashboard-view hidden" aria-label="AI Analytics">
+          <!-- Analytics Toolbar -->
+          <div class="panel analytics-toolbar">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Real-Time YOLO26 Detection Analytics</h2>
+                <p id="analyticsSubtitle" class="panel-subtitle">
+                  All charts, frequency counts, and summaries are dynamically generated from real YOLO detection
+                  outputs.
+                </p>
+              </div>
+              <div class="analytics-scope-toggle" role="group" aria-label="Analytics Scope">
+                <button id="scopeLatestBtn" class="scope-btn active" type="button" data-scope="latest">Latest
+                  Scan</button>
+                <button id="scopeSessionBtn" class="scope-btn" type="button" data-scope="session">Session Total</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics KPI Row -->
+          <section class="summary-grid" aria-label="Analytics Summary Metrics">
+            <article class="metric-card kpi-blue">
+              <div class="metric-icon metric-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M9 9h6v6H9z" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Total Objects Detected</span>
+                <strong id="analyticsTotalObjects" class="metric-value">0</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-purple">
+              <div class="metric-icon metric-icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h10M4 18h6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Unique Object Classes</span>
+                <strong id="analyticsUniqueClasses" class="metric-value">0</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-emerald">
+              <div class="metric-icon metric-icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20V10M18 20V4M6 20v-4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Average Confidence</span>
+                <strong id="analyticsAvgConfidence" class="metric-value">—</strong>
+              </div>
+            </article>
+
+            <article class="metric-card kpi-cyan">
+              <div class="metric-icon metric-icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label">Most Frequent Object</span>
+                <strong id="analyticsTopClass" class="metric-value">—</strong>
+              </div>
+            </article>
+          </section>
+
+          <!-- Empty State for Analytics -->
+          <div id="analyticsEmptyState" class="panel analytics-empty-panel">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 3v18h18" stroke-linecap="round" />
+                  <path d="m7 14 4-4 4 3 5-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>No detection analytics available yet</h3>
+              <p>Upload an image in <strong>Detection Studio</strong> and run YOLO26 detection to generate live charts
+                and class frequency analytics.</p>
+              <button id="analyticsGoStudioBtn" class="btn btn-primary btn-sm" type="button">Go to Detection
+                Studio</button>
+            </div>
+          </div>
+
+          <!-- Charts & Breakdown Grid -->
+          <div id="analyticsChartsGrid" class="analytics-grid hidden">
+            <!-- Object Distribution Doughnut Chart -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Object Distribution</h2>
+                  <p class="panel-subtitle">Proportional breakdown of detected object classes</p>
+                </div>
+                <span id="distributionClassBadge" class="badge badge-purple">0 classes</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="objectDistributionChart" aria-label="Object distribution doughnut chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Confidence Score Visualization -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Confidence Score Visualization</h2>
+                  <p class="panel-subtitle">Detected confidence percentages &amp; tier distribution</p>
+                </div>
+                <div class="tier-pills" id="confidenceTierPills"></div>
+              </div>
+              <div class="chart-box">
+                <canvas id="confidenceScoreChart" aria-label="Confidence scores bar chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Detection Frequency by Object Class Bar Chart -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Detection Frequency by Class</h2>
+                  <p class="panel-subtitle">Occurrence count across detected categories</p>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="classFrequencyChart" aria-label="Detection frequency by object class chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Detection Summary Card -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Detection Summary</h2>
+                  <p class="panel-subtitle">Computed insights from actual YOLO inference</p>
+                </div>
+                <span id="summaryScopeBadge" class="badge badge-accent">Latest Scan</span>
+              </div>
+              <div id="analyticsSummaryDetails" class="summary-details-list"></div>
+            </div>
+
+            <!-- Most Frequently Detected Objects Leaderboard -->
+            <div class="panel analytics-span-2">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Most Frequently Detected Objects</h2>
+                  <p class="panel-subtitle">Ranked frequency, share of detections, and average confidence per class</p>
+                </div>
+              </div>
+              <div id="topClassesList" class="top-classes-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: DETECTION HISTORY (PHASE 3) ==================== -->
+        <section id="historyView" class="dashboard-view hidden" aria-label="Detection History">
+          <!-- History Filter & Search Toolbar -->
+          <div class="panel history-toolbar">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Detection History Archive</h2>
+                <p class="panel-subtitle">Search, filter, reopen, or delete saved YOLO26 detection records</p>
+              </div>
+              <div class="panel-header-actions">
+                <span id="historyCountBadge" class="badge badge-accent">0 records</span>
+                <button id="clearAllHistoryBtn" class="btn btn-secondary btn-sm" type="button" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Clear All</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="history-filters">
+              <div class="filter-field filter-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <input id="historySearchInput" type="search"
+                  placeholder="Search by filename or detected object class..." aria-label="Search detection history" />
+              </div>
+
+              <select id="historyClassFilter" class="filter-select" aria-label="Filter by object class">
+                <option value="">All Object Classes</option>
+              </select>
+
+              <input id="historyDateFilter" class="filter-date" type="date" aria-label="Filter by detection date" />
+
+              <button id="historyClearFiltersBtn" class="btn btn-ghost btn-sm" type="button">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State for History -->
+          <div id="historyEmptyState" class="panel phase-placeholder-panel">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" />
+                  <path d="M3 3v5h5M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 id="historyEmptyTitle">No saved detections yet</h3>
+              <p id="historyEmptyText">Successful YOLO26 detections are automatically saved here with original and
+                annotated image links.</p>
+              <button id="historyEmptyActionBtn" class="btn btn-primary btn-sm" type="button">Open Detection
+                Studio</button>
+            </div>
+          </div>
+
+          <!-- History Cards Grid -->
+          <div id="historyGrid" class="history-grid hidden"></div>
+        </section>
+
+        <!-- ==================== VIEW 5: IMAGE COMPARISON (PHASE 4) ==================== -->
+        <section id="comparisonView" class="dashboard-view hidden" aria-label="Image Comparison">
+          <!-- Comparison Toolbar -->
+          <div class="panel compare-toolbar">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Before &amp; After Image Comparison</h2>
+                <p id="compareSubtitle" class="panel-subtitle">
+                  Inspect original uploaded imagery alongside YOLO26 annotated detections
+                </p>
+              </div>
+              <div class="compare-toolbar-actions">
+                <select id="compareRecordSelect" class="filter-select compare-select"
+                  aria-label="Select detection record to compare">
+                  <option value="">No detection records available</option>
+                </select>
+                <div class="analytics-scope-toggle" role="group" aria-label="Comparison View Mode">
+                  <button id="compareModeSliderBtn" class="scope-btn active" type="button" data-mode="slider">
+                    Slider View
+                  </button>
+                  <button id="compareModeSideBtn" class="scope-btn" type="button" data-mode="side-by-side">
+                    Side-by-Side
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State for Comparison -->
+          <div id="comparisonEmptyState" class="panel phase-placeholder-panel">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M12 4v16" />
+                </svg>
+              </div>
+              <h3>No image pair available to compare</h3>
+              <p>Run object detection in <strong>Detection Studio</strong> or select a saved scan from <strong>Detection
+                  History</strong> to compare original and annotated images.</p>
+              <button id="comparisonGoStudioBtn" class="btn btn-primary btn-sm" type="button">Open Detection
+                Studio</button>
+            </div>
+          </div>
+
+          <!-- Active Comparison Workspace -->
+          <div id="comparisonContent" class="view-stack hidden">
+            <!-- Record Metadata & Dual Downloads Bar -->
+            <div class="panel compare-meta-panel">
+              <div class="compare-meta-row">
+                <div class="compare-meta-info">
+                  <strong id="compareFilenameLabel" class="compare-filename">—</strong>
+                  <div class="compare-badges">
+                    <span id="compareObjectsBadge" class="badge badge-accent">0 objects</span>
+                    <span id="compareResolutionBadge" class="badge badge-purple">—</span>
+                    <span id="compareModelBadge" class="badge badge-muted">—</span>
+                  </div>
+                </div>
+                <div class="compare-download-actions">
+                  <button id="downloadCompareOriginalBtn" class="btn btn-secondary btn-sm" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Download Original</span>
+                  </button>
+                  <button id="downloadCompareAnnotatedBtn" class="btn btn-primary btn-sm" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Download Annotated</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 1: Interactive Before/After Slider -->
+            <div id="compareSliderPanel" class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Interactive Before / After Slider</h3>
+                  <p class="panel-subtitle">Drag the divider or adjust the slider to reveal YOLO bounding boxes</p>
+                </div>
+                <span id="compareSplitPercentLabel" class="mono-pill">50%</span>
+              </div>
+
+              <div class="compare-stage-wrap">
+                <div id="compareStage" class="compare-stage" style="--split: 50%;">
+                  <img id="compareAfterImage" class="compare-img-base" alt="YOLO annotated detection image" />
+                  <div id="compareBeforeOverlay" class="compare-before-overlay">
+                    <img id="compareBeforeImage" class="compare-img-overlay" alt="Original uploaded image" />
+                  </div>
+
+                  <span class="compare-corner-label compare-label-left">Original</span>
+                  <span class="compare-corner-label compare-label-right">YOLO Annotated</span>
+
+                  <div class="compare-divider" aria-hidden="true">
+                    <div class="compare-handle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="m8 7-5 5 5 5M16 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="compare-range-row">
+                <span class="compare-range-caption">Original</span>
+                <input id="compareSliderInput" type="range" min="0" max="100" step="1" value="50"
+                  aria-label="Before and after comparison split percentage" />
+                <span class="compare-range-caption">Annotated</span>
+              </div>
+            </div>
+
+            <!-- Mode 2: Side-by-Side Comparison -->
+            <div id="compareSideBySidePanel" class="workspace-grid hidden">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Original Image</h3>
+                    <p class="panel-subtitle">Unmodified input uploaded to VisionX</p>
+                  </div>
+                  <span class="badge badge-muted">Before</span>
+                </div>
+                <div class="image-stage">
+                  <img id="compareSideOriginalImage" alt="Original uploaded image side-by-side" />
+                  <div id="compareSideOriginalMeta" class="image-meta-bar"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Annotated Detection Output</h3>
+                    <p class="panel-subtitle">Processed with YOLO26 bounding boxes &amp; confidence labels</p>
+                  </div>
+                  <span class="badge badge-accent">After</span>
+                </div>
+                <div class="image-stage">
+                  <img id="compareSideAnnotatedImage" alt="Annotated detection image side-by-side" />
+                  <div id="compareSideAnnotatedMeta" class="image-meta-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reportsView" class="dashboard-view hidden" aria-label="PDF Detection Reports">
+          <div class="panel phase-placeholder-panel">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="badge badge-purple">Scheduled for Phase 5</span>
+              <h3>PDF Detection Reports</h3>
+              <p>Downloadable branded PDF reports with original/annotated images, bounding boxes, and summary statistics
+                will be added in Phase 5.</p>
+              <button class="btn btn-primary btn-sm phase-go-studio" type="button">Return to Detection Studio</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: SETTINGS ==================== -->
+        <section id="settingsView" class="dashboard-view hidden" aria-label="System Settings">
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Backend &amp; AI Model Configuration</h2>
+                  <p class="panel-subtitle">Live connection details from your FastAPI + Ultralytics YOLO26 service</p>
+                </div>
+                <button id="settingsCheckApiBtn" class="btn btn-primary btn-sm" type="button">Verify Connection</button>
+              </div>
+              <div class="summary-details-list">
+                <div class="summary-detail-item">
+                  <span>API Base URL</span>
+                  <code>http://127.0.0.1:8001</code>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Health Endpoint</span>
+                  <code>GET /health</code>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Detection Endpoint</span>
+                  <code>POST /api/detect</code>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Active AI Model</span>
+                  <strong id="settingsModelName">—</strong>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Backend Status</span>
+                  <strong id="settingsApiStatus">Checking...</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Upload &amp; Inference Limits</h2>
+                  <p class="panel-subtitle">Active frontend and backend processing constraints</p>
+                </div>
+              </div>
+              <div class="summary-details-list">
+                <div class="summary-detail-item">
+                  <span>Supported Formats</span>
+                  <strong>JPG, JPEG, PNG</strong>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Max Upload Size</span>
+                  <strong>15 MB</strong>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Client Optimization</span>
+                  <strong>Auto-scale &gt; 1600px</strong>
+                </div>
+                <div class="summary-detail-item">
+                  <span>Default Confidence</span>
+                  <strong>25% (adjustable 5%–95%)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
