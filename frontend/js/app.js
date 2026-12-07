@@ -1,6 +1,6 @@
 // VisionX – Client-side upload, FastAPI YOLO26 integration, Overview & AI Analytics
 
-const API_BASE_URL = "http://127.0.0.1:8001";
+const API_BASE_URL = "https://visionx-t5zc.onrender.com";
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
 const MAX_UPLOAD_DIMENSION = 1600; // Downscale oversized photos client-side for faster upload & annotation
 const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png"];
