@@ -57,6 +57,8 @@ const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
 const sidebarCloseBtn = document.getElementById("sidebarCloseBtn");
 const navItems = document.querySelectorAll(".nav-item[data-view]");
 const dashboardViews = document.querySelectorAll(".dashboard-view");
+const reportsGrid = document.getElementById("reportsGrid");
+const reportsEmptyState = document.getElementById("reportsEmptyState");
 const brandLink = document.querySelector(".brand[data-view-target]");
 
 const topbarTitle = document.getElementById("topbarTitle");
@@ -237,6 +239,8 @@ function switchView(viewId) {
     renderHistoryCards();
   } else if (viewId === "comparisonView") {
     renderImageComparison();
+  } else if (viewId === "reportsView") {
+    renderReports();
   }
 
   closeMobileSidebar();
@@ -1428,6 +1432,89 @@ async function loadHistoryFromBackend() {
     renderImageComparison();
   } catch {
     // Backend may be offline on initial render; checkBackendHealth reports status
+  }
+}
+
+function renderReports() {
+  if (!reportsGrid || !reportsEmptyState) return;
+
+  reportsGrid.innerHTML = "";
+
+  if (persistedHistoryRecords.length === 0) {
+    reportsGrid.classList.add("hidden");
+    reportsEmptyState.classList.remove("hidden");
+    return;
+  }
+
+  reportsEmptyState.classList.add("hidden");
+  reportsGrid.classList.remove("hidden");
+
+  persistedHistoryRecords.forEach((rec) => {
+    const card = document.createElement("article");
+    card.className = "history-card";
+
+    card.innerHTML = `
+      <div class="history-card-body">
+        <div class="history-card-title-row">
+          <span class="history-filename">${escapeHtml(rec.filename)}</span>
+          <span class="history-timestamp">
+            ${escapeHtml(formatHistoryTimestamp(rec.timestamp))}
+          </span>
+        </div>
+
+        <div class="history-stats-row">
+          <div class="history-stat">
+            <span>Total Objects</span>
+            <strong>${Number(rec.total_objects || 0)}</strong>
+          </div>
+          <div class="history-stat">
+            <span>Model</span>
+            <strong>${escapeHtml(rec.model_name || "YOLO")}</strong>
+          </div>
+        </div>
+
+        <div class="history-card-actions">
+          <button class="btn btn-primary btn-sm btn-download-report" type="button">
+            Download PDF
+          </button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector(".btn-download-report").addEventListener("click", () => {
+      downloadDetectionReport(rec.record_id);
+    });
+
+    reportsGrid.appendChild(card);
+  });
+}
+async function downloadDetectionReport(recordId) {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/history/${encodeURIComponent(recordId)}/report`
+    );
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => null);
+      throw new Error(
+        errData?.detail || `Failed to download PDF (HTTP ${response.status}).`
+      );
+    }
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `VisionX_Report_${recordId}.pdf`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    showError(error.message || "Could not download PDF report.");
   }
 }
 

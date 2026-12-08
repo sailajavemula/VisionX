@@ -970,23 +970,27 @@
           </div>
         </section>
 
+
         <section id="reportsView" class="dashboard-view hidden" aria-label="PDF Detection Reports">
-          <div class="panel phase-placeholder-panel">
-            <div class="empty-state">
-              <div class="empty-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-                  <path d="M14 2v6h6M8 13h8M8 17h6" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="badge badge-purple">Scheduled for Phase 5</span>
-              <h3>PDF Detection Reports</h3>
-              <p>Downloadable branded PDF reports with original/annotated images, bounding boxes, and summary statistics
-                will be added in Phase 5.</p>
-              <button class="btn btn-primary btn-sm phase-go-studio" type="button">Return to Detection Studio</button>
+          <div class="section-heading">
+            <h2>PDF Detection Reports</h2>
+            <p>Generate and download detailed reports for your saved detections.</p>
+          </div>
+
+          <div id="reportsGrid" class="history-grid"></div>
+
+          <div id="reportsEmptyState" class="empty-state hidden">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <path d="M14 2v6h6M8 13h8M8 17h6" stroke-linecap="round" />
+              </svg>
             </div>
+            <h3>No Reports Available</h3>
+            <p>Complete an object detection to generate your first PDF report.</p>
           </div>
         </section>
+
 
         <!-- ==================== VIEW 7: SETTINGS ==================== -->
         <section id="settingsView" class="dashboard-view hidden" aria-label="System Settings">
