@@ -1,5 +1,6 @@
 """YOLO26 object detection and OpenCV image annotation module."""
 
+import gc
 from pathlib import Path
 from typing import Tuple
 
@@ -10,8 +11,8 @@ from ultralytics import YOLO
 
 from .schemas import BoundingBox, DetectedObject
 
-# Default pretrained Ultralytics YOLOE-26 Prompt-Free model (4,585+ object categories)
-DEFAULT_MODEL_NAME = "yoloe-26s-seg-pf.pt"
+# Default pretrained Ultralytics YOLO26 nano model (low-memory footprint for Render Free tier)
+DEFAULT_MODEL_NAME = "yolo26n.pt"
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 # Distinct BGR colors for bounding boxes (cyan, blue, emerald, amber, violet, coral)
@@ -38,6 +39,12 @@ class ObjectDetector:
         )
         self.device: str | int = 0 if torch.cuda.is_available() else "cpu"
         self.model: YOLO | None = None
+        if self.device == "cpu":
+            torch.set_num_threads(2)
+            try:
+                torch.set_num_interop_threads(1)
+            except RuntimeError:
+                pass
 
     def _predict_kwargs(self) -> dict:
         """Build common inference keyword arguments."""
@@ -139,62 +146,68 @@ class ObjectDetector:
 
         image = self.decode_image(image_bytes)
         image_height, image_width = image.shape[:2]
-
-        # Run real pretrained YOLO26 inference under inference_mode
-        with torch.inference_mode():
-            results = self.model.predict(
-                source=image,
-                conf=confidence_threshold,
-                **self._predict_kwargs(),
-            )
-
         detections: list[DetectedObject] = []
+        results = None
+        result = None
         # cv2.imdecode already returns a fresh array, so annotate in-place without extra copy
         annotated_image = image
 
-        if results and results[0].boxes is not None:
-            result = results[0]
-            names = result.names or {}
-
-            for idx, box in enumerate(result.boxes, start=1):
-                xyxy = box.xyxy[0].tolist()
-                x1 = max(0, min(image_width - 1, int(round(xyxy[0]))))
-                y1 = max(0, min(image_height - 1, int(round(xyxy[1]))))
-                x2 = max(0, min(image_width - 1, int(round(xyxy[2]))))
-                y2 = max(0, min(image_height - 1, int(round(xyxy[3]))))
-
-                class_id = int(box.cls[0].item())
-                label = str(names.get(class_id, f"class_{class_id}"))
-                confidence = float(box.conf[0].item())
-                confidence_percent = round(confidence * 100.0, 2)
-
-                bbox = BoundingBox(x1=x1, y1=y1, x2=x2, y2=y2)
-                detections.append(
-                    DetectedObject(
-                        id=idx,
-                        label=label,
-                        confidence=round(confidence, 4),
-                        confidence_percent=confidence_percent,
-                        bbox=bbox,
-                    )
+        try:
+            # Run real pretrained YOLO26 inference under inference_mode
+            with torch.inference_mode():
+                results = self.model.predict(
+                    source=image,
+                    conf=confidence_threshold,
+                    **self._predict_kwargs(),
                 )
 
-                color = self._color_for_class(class_id)
-                label_text = f"{label} {confidence_percent:.1f}%"
-                self._draw_detection(annotated_image, bbox, label_text, color)
+            if results and results[0].boxes is not None:
+                result = results[0]
+                names = result.names or {}
 
-        # Save annotated output image with fast encoding settings
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        ext = output_path.suffix.lower()
-        if ext in {".jpg", ".jpeg"}:
-            encode_params = [cv2.IMWRITE_JPEG_QUALITY, 88]
-        elif ext == ".png":
-            encode_params = [cv2.IMWRITE_PNG_COMPRESSION, 1]
-        else:
-            encode_params = []
+                for idx, box in enumerate(result.boxes, start=1):
+                    xyxy = box.xyxy[0].tolist()
+                    x1 = max(0, min(image_width - 1, int(round(xyxy[0]))))
+                    y1 = max(0, min(image_height - 1, int(round(xyxy[1]))))
+                    x2 = max(0, min(image_width - 1, int(round(xyxy[2]))))
+                    y2 = max(0, min(image_height - 1, int(round(xyxy[3]))))
 
-        saved = cv2.imwrite(str(output_path), annotated_image, encode_params)
-        if not saved:
-            raise RuntimeError(f"Failed to save annotated image to {output_path}")
+                    class_id = int(box.cls[0].item())
+                    label = str(names.get(class_id, f"class_{class_id}"))
+                    confidence = float(box.conf[0].item())
+                    confidence_percent = round(confidence * 100.0, 2)
+
+                    bbox = BoundingBox(x1=x1, y1=y1, x2=x2, y2=y2)
+                    detections.append(
+                        DetectedObject(
+                            id=idx,
+                            label=label,
+                            confidence=round(confidence, 4),
+                            confidence_percent=confidence_percent,
+                            bbox=bbox,
+                        )
+                    )
+
+                    color = self._color_for_class(class_id)
+                    label_text = f"{label} {confidence_percent:.1f}%"
+                    self._draw_detection(annotated_image, bbox, label_text, color)
+
+            # Save annotated output image with fast encoding settings
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            ext = output_path.suffix.lower()
+            if ext in {".jpg", ".jpeg"}:
+                encode_params = [cv2.IMWRITE_JPEG_QUALITY, 88]
+            elif ext == ".png":
+                encode_params = [cv2.IMWRITE_PNG_COMPRESSION, 1]
+            else:
+                encode_params = []
+
+            saved = cv2.imwrite(str(output_path), annotated_image, encode_params)
+            if not saved:
+                raise RuntimeError(f"Failed to save annotated image to {output_path}")
+        finally:
+            # Release large inference tensors and image buffers promptly
+            del results, result, image, annotated_image
+            gc.collect()
 
         return detections, image_width, image_height

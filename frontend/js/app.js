@@ -1037,7 +1037,7 @@ async function runObjectDetection() {
 
     const message =
       error instanceof TypeError
-        ? "Cannot connect to the VisionX backend at http://127.0.0.1:8001. Make sure the FastAPI server is running."
+        ? "Cannot connect to the VisionX backend at https://visionx-t5zc.onrender.com 1. Make sure the FastAPI server is running."
         : error.message || "An unexpected error occurred during object detection.";
     showError(message);
   } finally {
