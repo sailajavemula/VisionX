@@ -28,7 +28,7 @@
 - Drag-and-drop and file picker upload supporting **JPG**, **JPEG**, and **PNG** images (up to **15 MB**).
 - Instant pre-detection image preview with resolution and file size metadata, plus automatic client-side optimization for oversized photos (`> 1600px`).
 - Interactive **Confidence Threshold** slider (`5%`–`95%`, default `25%`).
-- Real pretrained **YOLOE-26 Prompt-Free (`yoloe-26s-seg-pf.pt`)** inference supporting **4,585+ object categories** with startup warmup and non-blocking execution.
+- Real-time object detection using the pretrained **YOLO26n (`yolo26n.pt`)** model, integrated with OpenCV for image processing and annotation.
 - OpenCV-annotated output image with color-coded bounding boxes, class labels, and confidence percentages, plus one-click **Open / Save** download.
 - **Object Breakdown** table showing object index, class name, confidence progress bar, bounding box `[x1, y1, x2, y2]` coordinates, and pixel dimensions, plus **Reset / Clear**.
 
@@ -45,8 +45,18 @@
 - Automatically persists every successful detection on the backend (`backend/history/history.json`), linking stored original images (`backend/uploads/`) and annotated outputs (`backend/outputs/`).
 - Displays history cards with thumbnails, timestamps, object counts, confidence thresholds, and class chips.
 - Search by filename or object class, filter by object class or date, **Reopen** previous detections in Detection Studio, jump directly to their **Analytics**, or **Delete** single/all records with automatic file cleanup.
+  
+### 5. Image Comparison
 
-### 5. System & Settings
+- Before-and-after image comparison to visually inspect the original uploaded image alongside the YOLO26n annotated detection output.
+- Side-by-side visualization for easy comparison of detected objects and bounding boxes.
+
+### 6. PDF Detection Reports
+
+- Generate and download PDF reports containing detection results.
+- Includes the original image, annotated detection image, detected object names, object counts, and confidence scores.
+  
+### 7. System & Settings
 - Live backend health monitoring (`GET /health`) in the sidebar footer and **Settings** page showing the active model, API endpoints, and upload limits.
 
 ---
@@ -57,13 +67,18 @@
 |------|--------------|
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript, Chart.js v4 |
 | **Backend** | Python 3.13, FastAPI, Uvicorn, Pydantic |
-| **AI Model** | Ultralytics YOLO26 (`yoloe-26s-seg-pf.pt` default) |
+| **AI Model** | Ultralytics YOLO26n (`yolo26n.pt`) |
 | **Image Processing** | OpenCV (`opencv-python`), Pillow, NumPy |
 
 ---
+## Live Deployment
 
+- **Frontend:** https://visionx-frontend.onrender.com
+- **Backend:** https://visionx-t5zc.onrender.com
+- **Backend Health:** https://visionx-t5zc.onrender.com/health
+- **API Documentation (Swagger):** https://visionx-t5zc.onrender.com/docs
+  
 ## Project Structure
-
 ```text
 VisionX/
 ├── backend/
