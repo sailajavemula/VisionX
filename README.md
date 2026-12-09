@@ -1,6 +1,6 @@
 # VisionX – AI Visual Object Detection & Analytics Platform
 
-**VisionX** is a full-stack Computer Vision web application built with **Ultralytics YOLO26 / YOLOE-26**, **OpenCV**, **FastAPI**, and a responsive dark navy, electric blue, and purple **HTML/CSS/JavaScript** dashboard. It detects and localizes multiple objects in uploaded images, renders annotated bounding boxes, visualizes real-time analytics, and persists detection history.
+**VisionX** is a full-stack Computer Vision web application built with **Ultralytics YOLO26n (yolo26n.pt)**, **OpenCV**, **FastAPI**, and a responsive dark navy, electric blue, and purple **HTML/CSS/JavaScript** dashboard. It detects and localizes multiple objects in uploaded images, renders annotated bounding boxes, visualizes real-time analytics, and persists detection history.
 
 ---
 
