@@ -133,25 +133,24 @@ Run the following commands from the project root (`VisionX/`) in Windows PowerSh
 
 ### 1. Start the FastAPI Backend (`http://127.0.0.1:8001`)
 
-From `VisionX/` with `backend\venv` activated:
+Open PowerShell in the `VisionX` project root directory:
 
 ```powershell
-cd backend
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+.\backend\venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8001
 ```
 
-> On first startup, Ultralytics automatically downloads `yoloe-26s-seg-pf.pt` if it is not already cached inside `backend/`.
+The backend uses the YOLO26n model (`yolo26n.pt`).
 
 ### 2. Start the Frontend (`http://127.0.0.1:5500`)
 
-Open a **second PowerShell terminal** in `VisionX/`:
+Open a second PowerShell terminal in the `VisionX` project root directory:
 
 ```powershell
 cd frontend
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
-Then open **`http://127.0.0.1:5500`** in your browser.
+Then open `http://127.0.0.1:5500` in your browser.
 
 ---
 
